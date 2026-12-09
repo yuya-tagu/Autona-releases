@@ -5,8 +5,8 @@
 
 *A streaming companion for fighting-game tournaments: scoreboard control, tournament data, stats, and OBS overlays.*
 
-> このリポジトリは **公開配布物（Windows ビルド）専用** です。ソースコードは別の private リポジトリで管理しています。
-> *This repository hosts the public Windows binaries only.*
+> このリポジトリは **公式配布物（ビルド済みバイナリ）の配布専用** です。ソースコードは [yuya-tagu/Autona](https://github.com/yuya-tagu/Autona) で MIT License の下に公開しています。
+> *This repository hosts the official prebuilt binaries only. The source code is published under the MIT License at [yuya-tagu/Autona](https://github.com/yuya-tagu/Autona).*
 
 [![最新リリース](https://img.shields.io/github/v/release/yuya-tagu/Autona-releases?label=latest)](https://github.com/yuya-tagu/Autona-releases/releases/latest)
 
@@ -16,7 +16,11 @@
 
 最新版の `release-windows.zip` を [**Releases**](https://github.com/yuya-tagu/Autona-releases/releases/latest) から取得してください。
 
-### 動作環境
+正式版は Windows 向けです。macOS（Apple Silicon）向けには、ウィンドウなしで動くヘッドレス版の**試験版**をプレリリースとして置いています（正式版ではありません）。対象と制限は [リリース一覧](https://github.com/yuya-tagu/Autona-releases/releases) の該当リリースを参照してください。
+
+*The official release is for Windows. An experimental headless build for macOS (Apple Silicon) is available as a pre-release; see the [release list](https://github.com/yuya-tagu/Autona-releases/releases) for its scope and limitations.*
+
+### 動作環境（Windows 版）
 
 - Windows 10 / 11（64-bit）
 - 空き容量 約 600 MB（描画用の Qt WebEngine ランタイムを同梱しているため）
@@ -26,6 +30,10 @@
 
 1. `release-windows.zip` をダウンロードして展開する
 2. 展開された `Autona` フォルダ内の **`Autona.exe`** を実行する
+
+`Autona.exe` にはコード署名がありません。初回起動時に「Windows によって PC が保護されました」と表示された場合は、この [公式の Releases](https://github.com/yuya-tagu/Autona-releases/releases) から取得したものだと確認したうえで、「詳細情報」→「実行」を選ぶと起動できます。
+
+*`Autona.exe` is not code-signed. If Windows shows "Windows protected your PC" on first launch, confirm that you downloaded it from the [official Releases](https://github.com/yuya-tagu/Autona-releases/releases) of this repository, then choose "More info" → "Run anyway".*
 
 初回起動時、設定や選手データは空の状態から自動生成されます。
 
@@ -61,18 +69,15 @@
 
 ---
 
-## 利用区分・お問い合わせ / Usage & Business Inquiries
+## ご利用について・お問い合わせ / Usage & Contact
 
-| 利用形態 | 条件 |
-|---------|------|
-| **個人・コミュニティによる利用**<br>大会運営・配信など。参加費・入場料の徴収や、配信・動画の収益化を含む | **無償**でご利用いただけます |
-| **法人・事業としての利用**<br>企業としての利用、業務・受託・興行の一環としての利用 | 事前に**お問い合わせ**ください |
+Autona は [MIT License](https://github.com/yuya-tagu/Autona/blob/main/LICENSE) で提供しています。利用形態（個人・コミュニティ・法人）による条件の違いはなく、利用にあたって事前のお問い合わせは不要です。配布バイナリを使うときの注意事項（無保証・外部サービスの規約・ユーザーデータの扱い）は、配布物同梱の `TERMS.md`（[ソースリポジトリの TERMS.md](https://github.com/yuya-tagu/Autona/blob/main/TERMS.md) と同じもの）を参照してください。
 
-個人・コミュニティ大会での参加費徴収や配信の収益化に、お問い合わせは不要です。法人・事業としての利用も一律にお断りするものではなく、無償で許諾する場合があります。まずはお気軽にご相談ください。詳細は配布物同梱の利用規約 `TERMS.md` を参照してください。
+*Autona is provided under the [MIT License](https://github.com/yuya-tagu/Autona/blob/main/LICENSE). The terms are the same for personal, community, and business use, and no prior contact is required. For notes on using the distributed binary (no warranty, third-party service terms, handling of user data), see the bundled `TERMS.md`.*
 
-*Free for personal and community use, including entry fees and monetized streams. For corporate or business use, please contact us in advance — free licenses are often granted. See the bundled `TERMS.md` for details.*
+開発元の **HiveeWorks** は、大会・イベントの運営支援や配信サポートも行っています。導入支援・運用サポートをご希望の場合は、お気軽にご相談ください（任意のご案内で、Autona の利用条件ではありません）。
 
-開発元の **HiveeWorks** は、大会・イベントの運営支援や配信サポートも行っています。法人でのご利用の際は、導入支援・運用サポートを含めてご案内できます。
+*HiveeWorks, the developer, also offers tournament/event operations and streaming support. If you would like help with setup or operation, feel free to get in touch — this is optional and not a condition of using Autona.*
 
 **お問い合わせ窓口 / Contact**: [公式 Discord コミュニティ](https://discord.gg/yAFAmhaUqn)
 
@@ -82,13 +87,15 @@
 
 | 対象 | ライセンス |
 |------|-----------|
-| 上流 [TournamentStreamHelper](https://github.com/joaorb64/TournamentStreamHelper)（© João Ribeiro Bezerra）由来の部分 | MIT License |
-| Autona 固有の部分 | © 2026 taguyan, All rights reserved（利用条件は `TERMS.md`） |
+| Autona（ソースコード・配布バイナリ） | [MIT License](https://github.com/yuya-tagu/Autona/blob/main/LICENSE)（© 2026 taguyan and Autona contributors） |
+| 上流 [TournamentStreamHelper](https://github.com/joaorb64/TournamentStreamHelper)（© 2024 João Ribeiro Bezerra）由来の部分 | MIT License（著作権表示は `LICENSE` に保持） |
 | Qt / PySide6 | LGPL v3（動的リンク。`_internal/` 内のライブラリは利用者が差し替え可能） |
 
-同梱する第三者ソフトウェアのライセンスは `THIRD-PARTY-NOTICES.md` と `licenses/` フォルダに、素材（フォント・国旗画像等）の出典は `ATTRIBUTIONS.md` に集約しています。
+配布バイナリのご利用上の注意は `TERMS.md`、「Autona」の名称・アイコンの扱いは `TRADEMARK.md` を参照してください。いずれも配布物に同梱しており、正本は [ソースリポジトリ](https://github.com/yuya-tagu/Autona) にあります。
 
-*Portions derived from TournamentStreamHelper are MIT-licensed; Autona-specific portions are proprietary (see `TERMS.md`). Qt / PySide6 is used under the LGPL v3 (dynamically linked).*
+同梱する第三者ソフトウェアのライセンスは `THIRD-PARTY-NOTICES.md` と `licenses/` フォルダに、素材（フォント・国旗画像等）の出典は `ATTRIBUTIONS.md` に集約しています。これら第三者のファイルには MIT License は及びません。特に `layout/include/gsap.min.js`（GSAP）は、オープンソースライセンスではない GSAP Standard "No Charge" License（`licenses/GSAP-LICENSE.txt`）の下で同梱しています。
+
+*Autona (source code and distributed binaries) is released under the [MIT License](https://github.com/yuya-tagu/Autona/blob/main/LICENSE) (© 2026 taguyan and Autona contributors). The copyright notice of the upstream TournamentStreamHelper (MIT License) is preserved in `LICENSE`. For notes on the distributed binary see `TERMS.md`; for the use of the "Autona" name and icon see `TRADEMARK.md`. Qt / PySide6 is used under the LGPL v3 (dynamically linked). The MIT License does not extend to bundled third-party files; in particular, GSAP (`layout/include/gsap.min.js`) is bundled under the GSAP Standard "No Charge" License (`licenses/GSAP-LICENSE.txt`), which is not an open-source license.*
 
 ## 謝辞 / Acknowledgements
 
